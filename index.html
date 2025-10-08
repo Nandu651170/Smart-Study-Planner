@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Study Planner</h1>
+      <p class="subtitle">Create goals, set reminders, visualize timelines — saved locally.</p>
+    </header>
+
+    <main>
+      <section class="panel add-panel">
+        <h2>Add / Edit Task</h2>
+        <form id="task-form">
+          <input type="hidden" id="task-id" />
+          <label>Title
+            <input id="title" type="text" placeholder="E.g., Read Chapter 4" required />
+          </label>
+
+          <label>Description
+            <textarea id="description" placeholder="Notes or sub-tasks (optional)"></textarea>
+          </label>
+
+          <div class="row">
+            <label>Date
+              <input id="date" type="date" required />
+            </label>
+            <label>Time
+              <input id="time" type="time" required />
+            </label>
+            <label>Duration (mins)
+              <input id="duration" type="number" min="1" placeholder="30" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Priority
+              <select id="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label>Remind (mins before)
+              <input id="reminder" type="number" min="0" value="10" />
+            </label>
+
+            <label class="checkbox">
+              <input id="completed" type="checkbox" />
+              Mark Completed
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-btn" class="btn">Save Task</button>
+            <button type="button" id="clear-btn" class="btn ghost">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-header">
+          <h2>Tasks & Timeline</h2>
+          <div class="controls">
+            <input id="search" placeholder="Search tasks..." />
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="today">Today</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="completed">Completed</option>
+            </select>
+            <button id="export-btn" class="btn small">Export</button>
+            <button id="import-btn" class="btn small ghost">Import</button>
+            <input id="import-file" type="file" accept=".json" class="hide" />
+          </div>
+        </div>
+
+        <div class="progress-summary">
+          <div>Completed: <span id="completed-count">0</span> / <span id="total-count">0</span></div>
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Notes saved to your browser. Notifications require permission and the page to be open.</small>
+    </footer>
+  </div>
+
+  <audio id="notify-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f8f4b4cb.mp3?filename=error-126627.mp3" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
